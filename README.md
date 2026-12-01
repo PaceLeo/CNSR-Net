@@ -1,26 +1,26 @@
-# CNSR-Net 最小推理包
+# CNSR-Net Inference Package
 
-本包只保留当前 CNSR-Net Balanced 推理所需的源码、配置、冻结 CLIP 权重和校准文件。
+This package retains only the source code, configuration, frozen CLIP weights, and calibration files required for CNSR-Net inference.
 
-## 目录
+## Directory
 
-- `CNSR-Net/`：CNSR-Net 推理源码及其 CLIP 加载依赖
-- `repro_assets/balanced_phase12/weights/ViT-L-14-336px.pt`：冻结 CLIP 权重
-- `repro_assets/balanced_phase12/balanced_calibration.pt`：Balanced 运行校准文件
+- `CNSR-Net/`: CNSR-Net inference source code and its CLIP loading dependencies
+- `repro_assets/balanced_phase12/weights/ViT-L-14-336px.pt`: frozen CLIP weights
+- `repro_assets/balanced_phase12/balanced_calibration.pt`: Balanced run calibration file
 
-## 数据集位置
+## Dataset Location
 
-如果运行后续 FIgLib 数据处理或实验脚本，将数据集放在包根目录的：
+If you run subsequent FIgLib data processing or experiment scripts, place the dataset in the package root at:
 
 ```text
 dataset/FigLib/
 ```
 
-即与 `CNSR-Net-main` 同级的 `dataset/FigLib`。当前最小包未包含这些脚本
+That is, `dataset/FigLib` at the same level as `CNSR-Net-main`.
 
-## 基础用法
+## Basic Usage
 
-从 `CNSR-Net/` 目录运行，并确保运行环境已经安装 PyTorch、TorchVision、Pillow、PyYAML、NumPy、SciPy、scikit-learn、tqdm、packaging、ftfy、regex 等依赖：
+Run from the `CNSR-Net/` directory, and ensure that the runtime environment has PyTorch, TorchVision, Pillow, PyYAML, NumPy, SciPy, scikit-learn, tqdm, packaging, ftfy, regex, and other dependencies installed:
 
 ```python
 from wildfire_detection import CNSRNet
@@ -32,5 +32,4 @@ detector = CNSRNet(
 )
 ```
 
-初始化后，需要先用每个相机的正常历史帧调用 `calibrate_camera`，再按时间顺序调用 `process_frame`。
-
+After initialization, you need to first call `calibrate_camera` with each camera's normal historical frames, and then call `process_frame` in chronological order.
